@@ -4,8 +4,8 @@ Every profile. Resolve the scope, claim the close-out and open the ledger.
 
 Resolve the scope from the argument, or else from the session: the branch's PR
 (`gh pr view --json number,state,isDraft,mergeable,headRefOid,body,reviews,comments`), its issue
-key, the repo's worktrees (`git worktree list`), and the active workbench, if the run used one
-(`eris workbench list`). Read any standing operating notices first, since a focus or platform
+key, the repo's worktrees (`git worktree list`), and any active local service stack the run started.
+Read any standing operating notices first, since a focus or platform
 notice can change what "done" means.
 
 Read the PR timeline since the LGTM. A new commit or review comment after it is a hold.

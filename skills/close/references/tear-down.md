@@ -21,9 +21,9 @@ its working directory and removing it would strand every later command: record t
 worktree is not a human-only action). The command is the receipt that completes the row, and it is
 not a hold: the work is merged and clean.
 
-Tear a workbench down with the command that brought it up, in reverse: for an `eris workbench`, that
-is `eris workbench down <name>`, then `eris workbench rm <name> --yes`. Never pass `--force`: when
-the tool refuses because a worktree holds real work, that work is a hold.
+Tear any local service stack down with the command that brought it up, in reverse, before removing
+its worktree. Never pass `--force`: when a tool or `git worktree remove` refuses because a worktree
+holds real work, that work is a hold.
 
-**Done when:** `git worktree list` (and `eris workbench list`, if one was used) no longer show the
-rows you removed, and every row you kept says why.
+**Done when:** `git worktree list` no longer shows the rows you removed, and every row you kept says
+why.

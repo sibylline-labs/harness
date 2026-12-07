@@ -5,11 +5,10 @@ mandate does not travel on its own, so put it in the brief word for word.
 
 First observe enrolment mechanically, before any subagent: list the enrolled projects once and check
 each ledger issue's `project.id` UUID (never the project name), with the block below (`<project.id>`
-is the issue's project UUID, and `<enrolled label id>` is the id of the project label that marks a
-project as enrolled in Socrates, from `list_project_labels`):
+is the issue's project UUID):
 
 ```bash
-if ! eris linear projects --label-id <enrolled label id> --output json > "$RUN/enrolled-projects.json"; then
+if ! eris socrates settings enrolment --output json > "$RUN/enrolled-projects.json"; then
   echo "hold: read failed"
 elif ! jq -e '(.projects | length) > 0' "$RUN/enrolled-projects.json" >/dev/null; then
   echo "hold: empty enrolment list"
@@ -20,10 +19,9 @@ else
 fi
 ```
 
-The verb exits 3 with nothing on stdout when it could not read the list whole (no proxy config, rate
-limit, unreachable, `linear-list-truncated`); an `eris` that predates it answers
-`Unknown linear command: projects` (run `eris update`). Linear answers an unknown label id with zero
-projects, not an error. `hold:` is a hold, never "not enrolled"; log it, launch nothing, and add
+The verb exits non-zero with nothing on stdout when it could not read the list whole (not signed in,
+rate limit, unreachable gateway). An empty `projects` array means no projects are currently enrolled
+for the organization. `hold:` is a hold, never "not enrolled"; log it, launch nothing, and add
 `Resolve the enrolment read for <project>` to the ledger's Held for the reviewer. Only `not enrolled`
 for every ledger issue's project is the "not run" case: log `not run: <project> not Socrates-enrolled`,
 launch nothing, and add `Enrol <project> in Socrates?` to the ledger's Held for the reviewer.

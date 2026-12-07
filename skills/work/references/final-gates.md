@@ -18,24 +18,24 @@ diff touches a registered surface, so skip `/posture-check` (`posture: n/a (line
 
 ## 2. Baseline diff
 
-From the worktree root:
+From the worktree root, re-run the repository's configured test, typecheck, and lint commands
+(every `ci.local` gate in `eris.yaml` when present, else the commands from `AGENTS.md` /
+`package.json` / `Makefile`) and compare any failing lines against the branch-point baseline
+recorded in `prepare-env`:
 
-```bash
-eris baseline diff
-```
+- A failure not present in the plan's current-state baseline is a **new failure** — fix it and
+  re-run before recording `final-gates`.
+- A failure already present at the branch point (`$G/final-gates.base`) is pre-existing; report it
+  unchanged unless this change made it worse.
+- If `prepare-env` was skipped (no recorded baseline), say so in the evidence and treat every
+  failure as new.
+- On a **`linear-only`** or operator-file run, skip the repo baseline check and report
+  `baseline: n/a (linear-only)`.
 
-It reruns every `ci.local` gate and the pragma leg against what `prepare-env` recorded:
-`new-failure` and `worse` exit 3; `pre-existing` is ignored; `fixed` and `improved` are credited.
-Keep the stdout lines for the evidence comment.
+Keep the command summary lines for the evidence comment.
 
-On `baseline-no-ci-local` (the repo has no `ci.local`), run the repo's test and lint commands once
-and compare the failing lines with the plan's current-state section: a failure not listed there is
-new. On `baseline-missing`, `prepare-env` was skipped: say so in the evidence, and treat every
-failure as new. On a **`linear-only`** or operator-file run, skip `eris baseline diff` and report
-`baseline: n/a (linear-only)`.
-
-**Done when:** no gate reads `new-failure` or `worse`, each new failure is fixed and step 2 re-run,
-or `n/a (linear-only)`.
+**Done when:** every new failure is fixed and step 2 re-runs clean against the recorded baseline, or
+`n/a (linear-only)`.
 
 ## 3. Rubrics
 
