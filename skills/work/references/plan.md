@@ -348,7 +348,7 @@ residue: a source removed at its owning layer needs no detector.]
    - Run `/premise-gate` to verify every load-bearing substrate premise is observed on its runtime path, writing `thoughts/shared/premise/<YYYY-MM-DD>-<KEY>.md`, committing and pushing it, and binding its receipt to that note (never the plan).
       - On the `deep` profile, run `sdk-check` ([sdk-check.md](sdk-check.md)), committing and pushing its artifact before recording its receipt.
    - Run `/plan-review` to audit the six design invariants (class closure & type monotonicity, static rung & red-on-main proof, gate delta-invariance, remediation round-trip survival, $k$-step state/TOCTOU interleavings, loop-invariant oracle budgets) and the active stack checklist, folding `## Gate Amendments (premise-gate + plan-review)` directly into `thoughts/shared/plans/<plan>.md`, committing and pushing that amendment as a **new commit** on the draft PR branch (`plan-review` is the only gate that binds `thoughts/shared/plans/<plan>.md`), and linking both `blob/<sha>/thoughts/shared/plans/<plan>.md` and `pull/<N>/files` in its receipt.
-      - Run `eris lint --all` when the plan touches a governance site (a config key, service seam, queue, event or object act) and record the result in the plan's current-state section.
+      - When the plan touches a governance site (a config key, service seam, queue, event, or governed surface), run the repository's configured lint/governance checks and record the result in the plan's current-state section.
 
 2. **Present the gated plan location**:
    ```

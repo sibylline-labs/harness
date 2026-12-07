@@ -18,7 +18,7 @@ concurrency:
 env:
   # The eris commit whose `eris skills lint` judges this tree. Bump it in the
   # same change that adopts a newer kind contract.
-  ERIS_REF: 0c15902c00b557b78115d81450e1c7ee147bd921
+  ERIS_REF: b066181a2a4cd83672a447de11d6a86e19398ca2
 
 defaults:
   run:
