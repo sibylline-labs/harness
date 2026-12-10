@@ -1,8 +1,16 @@
 # harness
 
-A starter kit for coding agents: workflow, gate, rubric and mode skills, subagents,
-resident rules and hooks. It is built to run with Gates (`eris gate`, `eris doctrine`)
-and to be installed on every machine with `eris org-skills install`.
+> **Retired template-fork workflow:** Forking and manually syncing this repository is retired. Connect any coding agent directly to **`https://mcp.sibylline.group/mcp`** for always-fresh public skills (zero sign-in, zero `npx`) and live doctrine-compiled org skills over `io.modelcontextprotocol/skills`, MCP Resources, and the server's guide tool:
+>
+> - **Claude Code:** `claude mcp add --transport http sibylline-labs https://mcp.sibylline.group/mcp`
+> - **OpenCode:** `opencode mcp add sibylline-labs --url https://mcp.sibylline.group/mcp --global` (with `OPENCODE_FLAGS=mcp_skills`)
+> - **Docs & setup:** [`https://docs.sibylline.group/platform/quickstart/`](https://docs.sibylline.group/platform/quickstart/)
+>
+> Local `PreToolUse` shell and file-edit guard hooks (`hooks/`) remain available as an optional thin local plugin for checks that run before local `Edit`/`Bash` tool calls.
+
+---
+
+Legacy layout (kept as an archive reference):
 
 | Path | What |
 |---|---|
