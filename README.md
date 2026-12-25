@@ -3,6 +3,7 @@
 > **Retired template-fork workflow:** Forking and manually syncing this repository is retired. Connect any coding agent directly to **`https://mcp.sibylline.group/mcp`** for always-fresh public skills (zero sign-in, zero `npx`) and live doctrine-compiled org skills over `io.modelcontextprotocol/skills`, MCP Resources, and the server's guide tool:
 >
 > - **Claude Code:** `claude mcp add --transport http sibylline-labs https://mcp.sibylline.group/mcp`
+> - **Claude Code on the web or mobile:** add `https://mcp.sibylline.group/org/mcp` as a custom connector in your claude.ai settings. It signs in when you add it.
 > - **OpenCode:** `opencode mcp add sibylline-labs --url https://mcp.sibylline.group/mcp --global` (with `OPENCODE_FLAGS=mcp_skills`)
 > - **Docs & setup:** [`https://docs.sibylline.group/platform/quickstart/`](https://docs.sibylline.group/platform/quickstart/)
 >
