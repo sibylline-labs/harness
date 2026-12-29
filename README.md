@@ -34,11 +34,16 @@ Your org installs this repository unless an admin sets another one under
 
 ## Checks
 
-CI runs two gates on every change:
+CI runs these gates on every change (`bun run ci`):
 
 - `scrub`: `bun scripts/scrub-check.ts --history`. It finds no private names, tracker keys,
   tracker links, home paths or tokens in any file, path or commit.
 - `skills-lint`: `eris skills lint .`, which checks every skill against its kind contract.
+- `pragma`: `bun run lint:pragma`, the architecture rules in `pragma.ts`, over `scripts/`.
+- `typecheck` and `test`: `tsc` and `bun test ./tests`.
+
+A second job runs `sibylline-labs/gates-action` over `.gates/repo-pack.json`, which attests the
+scrub and architecture checks. [REVIEW.md](REVIEW.md) says what a reviewer looks for.
 
 ## Contributing and security
 

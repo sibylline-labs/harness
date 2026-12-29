@@ -1,0 +1,9 @@
+{
+  "schema": "check-pack@1",
+  "pack": "harness@1",
+  "description": "What a change to this public template must prove.",
+  "checks": [
+    { "id": "harness/scrub", "kind": "shell", "command": ["bun", "scripts/scrub-check.ts", "--history"], "timeout_ms": 300000 },
+    { "id": "harness/pragma-lint", "kind": "shell", "command": ["bun", "run", "lint:pragma"], "timeout_ms": 120000 }
+  ]
+}

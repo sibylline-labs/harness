@@ -6,9 +6,11 @@
     "scrub": "bun scripts/scrub-check.ts --history",
     "typecheck": "tsc --noEmit",
     "test": "bun test ./tests",
-    "ci": "bun scripts/ci.ts"
+    "ci": "bun scripts/ci.ts",
+    "lint:pragma": "pragma lint . --strict --only scripts"
   },
   "devDependencies": {
+    "@sibylline-labs/pragma": "2.0.0-alpha6",
     "bun-types": "1.4.4",
     "typescript": "^6.0.3"
   }
