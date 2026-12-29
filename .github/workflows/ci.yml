@@ -25,7 +25,7 @@ defaults:
 
 jobs:
   ci:
-    name: ci (typecheck, test, scrub, skills lint)
+    name: ci (typecheck, test, scrub, pragma, skills lint)
     runs-on: ${{ (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && 'sib-4vcpu' || 'ubuntu-latest' }}
     timeout-minutes: 10
     steps:
@@ -39,3 +39,29 @@ jobs:
           bun-version-file: .bun-version
       - run: bun install --frozen-lockfile
       - run: bun scripts/ci.ts
+
+  gates:
+    name: gates (Composable Gates v2)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version-file: .bun-version
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "24"
+          package-manager-cache: false
+      - run: bun install --frozen-lockfile
+      - uses: sibylline-labs/gates-action@0c2e34ecf4900f0005bcc3454a0a553a6aee8689 # v2.1.1
+        id: gates
+        with:
+          pack: ./.gates/repo-pack.json
+      - name: Verify attestation bundle
+        run: |
+          test "${{ steps.gates.outputs.verdict }}" = "pass"
+          test -n "${{ steps.gates.outputs.attestations-sha }}"

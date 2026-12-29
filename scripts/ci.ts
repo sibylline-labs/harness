@@ -38,6 +38,7 @@ const GATES = {
   typecheck: (ctx) => run(ctx, ["bunx", "tsc", "--noEmit"]),
   test: (ctx) => run(ctx, [process.execPath, "test", "./tests"]),
   scrub: (ctx) => run(ctx, [process.execPath, "scripts/scrub-check.ts", "--history"]),
+  pragma: (ctx) => run(ctx, [process.execPath, "run", "lint:pragma"]),
   "skills-lint": (ctx) => {
     const erisRef = ctx.env.ERIS_REF || DEFAULT_ERIS_REF;
     return run(ctx, ["bunx", "--bun", `github:sibylline-labs/eris#${erisRef}`, "skills", "lint", "."]);
