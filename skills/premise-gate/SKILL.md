@@ -109,7 +109,7 @@ Emit a **premise ledger** and a verdict (surface-specific design invariants and 
 | Premise (runtime path) | Observation source: instrument → reading | Instrument vs runtime path | Status |
 |---|---|---|---|
 | … | `eth_call … → 0x…01` · `gh pr diff #… → dat required` · Canon LBD #… | same | observed |
-| `changes` is N (Worker D1 binding) | `wrangler d1 execute … → N'` | differs: CLI, not the binding | unobserved: re-run through the binding |
+| `changes` is N (Worker D1 binding) | `cf d1 query … → N'` | differs: CLI, not the binding | unobserved: re-run through the binding |
 | nothing calls `sym` (`apps/`) | `rg -n sym apps/ → 0 hits`; control `rg -n <neighbour> apps/ → ≥1 hit` | same | observed |
 
 The third column is `same` / `differs: <how>` / `unknown`; the last is `observed` /

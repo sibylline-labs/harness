@@ -61,7 +61,7 @@ Audit every row of the PRD's decision register and Open Questions list:
 1. **One-way doors only:** Keep only irreversible, cross-boundary decisions (security model, system of record, wire/schema contract, public product promise).
    - *Two-way operational practices* (team hygiene, dogfood budgets, cutover posture) → move to the project's **Practices** doc.
    - *Temporary choices* (`"until X"`, `"for Phase 1"`) → move to Milestone scope.
-   - *Facts owned by another artifact* (lockfiles, `wrangler.jsonc`, CI config) or *module-local implementation details* → remove from the register.
+   - *Facts owned by another artifact* (lockfiles, `cloudflare.config.ts`, CI config) or *module-local implementation details* → remove from the register.
 2. **Conflicts & supersessions:** Flag any contradiction with another project's locked PRD or Canon as an explicit **Conflict** or **Supersession** row citing both authoritative sites.
 3. **Bounded open questions:** Never force false certainty by closing open questions prematurely. Keep genuine unknowns open and bind each one to the specific spike, lane, or milestone that resolves it (*"Resolve in the auth spike before M2"*).
 
